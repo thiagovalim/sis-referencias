@@ -1,0 +1,10 @@
+{
+  "versao": "2026.08.14",
+  "arquivos": [
+    { "tipo": "Municipality", "caminho": "dados/municipios.txt", "sha256": "204f2235523edcc1f81e34056ceeb9bc8e7aece41b4bcb7f0f977bdd06b6d790" },
+    { "tipo": "Cfop", "caminho": "dados/cfop.csv", "sha256": "5b2ff64f2680d4fabb69df7999b9bfbc5e1624bfb66ae3ad6628bfd018ad5409" },
+    { "tipo": "Cest", "caminho": "dados/cest.csv", "sha256": "62c5955bc84e54d0df90917aeb8b117dbba2e31c7ca44095d09eaadcb0fcede6" },
+    { "tipo": "Ibpt", "caminho": "dados/ibpt.zip", "sha256": "a7fa93ad49f0a5709bd400f35c9b2363917b42072309cdeab7e991851dc368db" },
+    { "tipo": "CstIbsCbs", "caminho": "dados/ibscbs.csv", "sha256": "84bc6b9edba3bafa3a97b74bd344b9a6171483f6c5529134d9949b7c6d85a6cc" }
+  ]
+}
