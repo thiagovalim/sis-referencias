@@ -25,6 +25,9 @@ silêncio** — o registro é descartado com aviso, e a tabela fica pela metade.
 | `Cest` | `dados/cest.csv` | csv `;`, UTF-8, com cabeçalho, 6 colunas. `[0]` CEST com pontos (7 dígitos) · `[1]` NCM (vários no mesmo campo geram um registro por par CEST×NCM) · `[4]` descrição. |
 | `Ibpt` | `dados/ibpt.zip` | zip com um csv por UF, `TabelaIBPTax<UF>*.csv`, **ISO-8859-1**, `;`, 13 colunas. **A UF vem do NOME do arquivo**, não do conteúdo. Além das alíquotas, é a única fonte que semeia NCM, NBS e LC 116. |
 | `CstIbsCbs` | `dados/ibscbs.csv` | csv `;`, UTF-8, com cabeçalho, ≥17 colunas, campos **entre aspas com `;` e quebras de linha internas**. `[0]` CST · `[2]` cClassTrib · `[8]`/`[9]` pRed IBS/CBS · `[11]` tributação regular · `[13]` monofásica · `[16]` diferimento. |
+| `PayrollInss` | `dados/folha-inss.csv` | csv `;`, UTF-8, com cabeçalho, 4 colunas: `vigencia` (`yyyy-MM-dd`) · `faixa` (1..N) · `limite` · `aliquota`. Números com **ponto** decimal. ⚠️ **Retrato COMPLETO de todas as vigências** — a importação substitui a tabela inteira; vigência nova = acrescentar linhas, nunca trocar as antigas. |
+| `PayrollIrrf` | `dados/folha-irrf.csv` | csv `;`, UTF-8, com cabeçalho, 5 colunas: `vigencia` · `faixa` · `limite` (**vazio = faixa final**) · `aliquota` · `deducao`. Mesma regra do retrato completo. 🔴 A reforma do IR de **2026** (redutor) NÃO é expressável aqui — exige regra nova no motor do ERP antes de a vigência entrar. |
+| `PayrollParameters` | `dados/folha-parametros.csv` | csv `;`, UTF-8, com cabeçalho, 8 colunas: `vigencia` · `salario_minimo` · `teto_inss` · `fgts` · `deducao_dependente` · `desconto_simplificado` · `limite_salario_familia` · `cota_salario_familia`. Uma linha por vigência; retrato completo. |
 
 O `tipo` é o nome do membro de `ReferenceKind` no ERP. ⛔ Tipo desconhecido é **ignorado sem erro** — o
 arquivo simplesmente não é importado.

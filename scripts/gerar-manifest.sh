@@ -21,6 +21,11 @@ ARQUIVOS=(
   "Cest:dados/cest.csv"
   "Ibpt:dados/ibpt.zip"
   "CstIbsCbs:dados/ibscbs.csv"
+  # Tabelas legais da FOLHA (2026-08-15) — cada csv é o RETRATO COMPLETO de todas as vigências:
+  # vigência nova = acrescentar linhas ao csv e regerar; nunca substituir 2025 por 2026.
+  "PayrollInss:dados/folha-inss.csv"
+  "PayrollIrrf:dados/folha-irrf.csv"
+  "PayrollParameters:dados/folha-parametros.csv"
 )
 
 itens=""
