@@ -28,6 +28,7 @@ silêncio** — o registro é descartado com aviso, e a tabela fica pela metade.
 | `PayrollInss` | `dados/folha-inss.csv` | csv `;`, UTF-8, com cabeçalho, 4 colunas: `vigencia` (`yyyy-MM-dd`) · `faixa` (1..N) · `limite` · `aliquota`. Números com **ponto** decimal. ⚠️ **Retrato COMPLETO de todas as vigências** — a importação substitui a tabela inteira; vigência nova = acrescentar linhas, nunca trocar as antigas. |
 | `PayrollIrrf` | `dados/folha-irrf.csv` | csv `;`, UTF-8, com cabeçalho, 5 colunas: `vigencia` · `faixa` · `limite` (**vazio = faixa final**) · `aliquota` · `deducao`. Mesma regra do retrato completo. 🔴 A reforma do IR de **2026** (redutor) NÃO é expressável aqui — exige regra nova no motor do ERP antes de a vigência entrar. |
 | `PayrollParameters` | `dados/folha-parametros.csv` | csv `;`, UTF-8, com cabeçalho, 8 colunas: `vigencia` · `salario_minimo` · `teto_inss` · `fgts` · `deducao_dependente` · `desconto_simplificado` · `limite_salario_familia` · `cota_salario_familia`. Uma linha por vigência; retrato completo. |
+| `RfbChartAccount` | `dados/plano-referencial-rfb.csv` | csv `;`, UTF-8 (com BOM), com cabeçalho, 10 colunas, campos **entre aspas com `;` e quebras de linha internas** (as orientações). `[0]` plano (o `COD_PLAN_REF` da ECD, 1–10) · `[1]` código publicado · `[2]` descrição · `[3]` início da vigência (`ddMMyyyy`) · `[4]` fim (vazio = vigente) · `[5]` tipo `S`/`A` · `[6]` conta superior · `[7]` nível · `[8]` natureza (o `COD_NAT`: 1 ativo, 2 passivo, 3 PL, 4 resultado, 5 compensação, 9 outras) · `[9]` orientações da RFB. **Retrato COMPLETO dos dez planos** — a importação substitui a tabela inteira. Gerado por `scripts/gerar-plano-referencial-rfb.py` (ver *Origem dos dados*). |
 
 O `tipo` é o nome do membro de `ReferenceKind` no ERP. ⛔ Tipo desconhecido é **ignorado sem erro** — o
 arquivo simplesmente não é importado.
@@ -53,6 +54,14 @@ Depois, no `sisPainel`, mande **atualizar as referências**. A importação **su
 para não descartar descrição melhor vinda de outra fonte.
 
 ## Origem dos dados
+
+**Plano de Contas Referencial da RFB** (`dados/plano-referencial-rfb.csv`, 2026-10-12): gerado por
+`scripts/gerar-plano-referencial-rfb.py` a partir da planilha oficial *Tabelas Dinâmicas e Planos de Contas
+Referenciais* publicada com o leiaute 12 da ECF (gov.br/sped › ECF › Manuais e documentos técnicos,
+`tabelas_dinamicas_ecf_leiaute_12_28_05_2026_ac_2025_sit_esp_2026.xlsx`). O Manual da ECD (leiaute 9,
+§1.17) manda usar exatamente os planos da ECF; o mapa `COD_PLAN_REF` → abas está no script. Para atualizar:
+baixe a planilha nova, rode `python3 -I scripts/gerar-plano-referencial-rfb.py <xlsx> dados/plano-referencial-rfb.csv <pasta-com-openpyxl>`
+e regere o manifesto.
 
 Os arquivos vieram de `https://downloads.softconn.com.br/` (`cfop.csv`, `cest.csv`, `municipios.txt`,
 `ibpt.zip`, `ibscbs.csv`), que era a fonte do importador do sistema legado. A carga inicial deste

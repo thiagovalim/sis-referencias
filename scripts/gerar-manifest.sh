@@ -26,6 +26,9 @@ ARQUIVOS=(
   "PayrollInss:dados/folha-inss.csv"
   "PayrollIrrf:dados/folha-irrf.csv"
   "PayrollParameters:dados/folha-parametros.csv"
+  # Plano de Contas Referencial da RFB (2026-10-12, M7d do módulo Contábil) — os DEZ planos da ECD numa
+  # tabela só, gerados de scripts/gerar-plano-referencial-rfb.py sobre a planilha oficial da ECF.
+  "RfbChartAccount:dados/plano-referencial-rfb.csv"
 )
 
 itens=""
