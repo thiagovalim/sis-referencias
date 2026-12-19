@@ -26,6 +26,9 @@ ARQUIVOS=(
   "PayrollInss:dados/folha-inss.csv"
   "PayrollIrrf:dados/folha-irrf.csv"
   "PayrollParameters:dados/folha-parametros.csv"
+  # (#7606 do sis) Os números do redutor do IRRF da Lei 15.270/2025 — retrato completo, uma linha por vigência.
+  # ⚠️ Publique DEPOIS da versão do ERP que conhece o tipo: ERP anterior o ignora sem erro.
+  "PayrollIrrfReduction:dados/folha-irrf-reducao.csv"
 )
 
 itens=""

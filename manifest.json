@@ -1,5 +1,5 @@
 {
-  "versao": "2026.12.17",
+  "versao": "2026.12.19",
   "arquivos": [
     { "tipo": "Municipality", "caminho": "dados/municipios.txt", "sha256": "204f2235523edcc1f81e34056ceeb9bc8e7aece41b4bcb7f0f977bdd06b6d790" },
     { "tipo": "Cfop", "caminho": "dados/cfop.csv", "sha256": "5b2ff64f2680d4fabb69df7999b9bfbc5e1624bfb66ae3ad6628bfd018ad5409" },
@@ -8,6 +8,7 @@
     { "tipo": "CstIbsCbs", "caminho": "dados/ibscbs.csv", "sha256": "84bc6b9edba3bafa3a97b74bd344b9a6171483f6c5529134d9949b7c6d85a6cc" },
     { "tipo": "PayrollInss", "caminho": "dados/folha-inss.csv", "sha256": "0bfc4dc267a20b4769f56ca5f2df604db3ebfa9862264b29d15a098abd1f7ecc" },
     { "tipo": "PayrollIrrf", "caminho": "dados/folha-irrf.csv", "sha256": "3f8925c2b59ef445c67a2a71b8fd3e20ee4f2dba22057d2b3f3f516a206b4512" },
-    { "tipo": "PayrollParameters", "caminho": "dados/folha-parametros.csv", "sha256": "cc8e51327e03b452b30191832eb4ee244a29086af8d3c1949b4b36a5d3df5340" }
+    { "tipo": "PayrollParameters", "caminho": "dados/folha-parametros.csv", "sha256": "cc8e51327e03b452b30191832eb4ee244a29086af8d3c1949b4b36a5d3df5340" },
+    { "tipo": "PayrollIrrfReduction", "caminho": "dados/folha-irrf-reducao.csv", "sha256": "3d36828925a61eebd2a83bc3365de5ce778643e2f43d16a44f3a406045d441e2" }
   ]
 }
